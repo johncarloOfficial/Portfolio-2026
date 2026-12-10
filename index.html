@@ -50,28 +50,9 @@ h2{font-size:clamp(32px,5vw,52px);margin-bottom:12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:24px}
 .card{background:var(--surf);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
 .card:hover{transform:translateY(-6px);box-shadow:0 18px 40px -18px rgba(0,0,0,.35)}
-.thumb{aspect-ratio:16/10;position:relative;overflow:hidden;background:radial-gradient(130% 130% at 15% 0%,var(--c1),var(--c2))}
-.dsk{position:absolute;left:6%;top:12%;width:74%;height:80%;background:#fff;border-radius:8px 8px 0 0;box-shadow:0 22px 40px -8px rgba(0,0,0,.55);overflow:hidden;display:flex;flex-direction:column;transition:transform .5s}
-.bar{flex:0 0 11%;background:#eceef2;display:flex;align-items:center;gap:3px;padding:0 7px;font-size:7px;color:#6b7280}
-.bar i{width:4px;height:4px;border-radius:50%;background:#c4c8d0}
-.bar span{margin-left:6px;background:#fff;border-radius:4px;padding:1px 8px;max-width:62%;white-space:nowrap;overflow:hidden}
-.scr{flex:1;display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:6%;padding:5% 7%;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff}
-.scr strong{display:block;font:700 13px/1.1 "Space Grotesk",sans-serif;margin-bottom:7px}
-.scr b{display:block;height:5px;border-radius:3px;background:rgba(255,255,255,.55);margin-bottom:5px}
-.scr u{display:block;width:46%;height:10px;border-radius:5px;background:var(--a);margin-top:9px}
-.scr s{display:block;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--a) 72%);box-shadow:0 10px 22px rgba(0,0,0,.4)}
-.doc .scr s{border-radius:4px;aspect-ratio:3/4;background:#fff;transform:rotate(-5deg);box-shadow:-10px 8px 0 -2px rgba(255,255,255,.35),0 10px 22px rgba(0,0,0,.4)}
-.ban .scr{grid-template-columns:1fr}.ban .scr s{display:none}
-.rw{flex:0 0 22%;display:grid;grid-template-columns:repeat(3,1fr);gap:5%;padding:3% 7%;background:#fff}
-.rw i{background:#e7e9ee;border-radius:4px}
-.mob{position:absolute;right:5%;bottom:-7%;width:23%;aspect-ratio:9/17.5;border-radius:15px;background:#0b0c0f;padding:4px;box-shadow:0 18px 34px -6px rgba(0,0,0,.65);transition:transform .5s}
-.ms{height:100%;border-radius:11px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
-.mt{flex:0 0 55%;background:linear-gradient(var(--c1),var(--c2));display:grid;place-items:center}
-.mt s{width:42%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--a) 72%)}
-.doc .mt s{border-radius:3px;aspect-ratio:3/4;background:#fff}.ban .mt s{border-radius:6px;aspect-ratio:2/1;width:70%;background:rgba(255,255,255,.85)}
-.mb{flex:1;padding:9%;display:grid;gap:6%;align-content:start}
-.mb i{height:5px;border-radius:3px;background:#e1e4ea}.mb u{height:9px;border-radius:5px;background:var(--a)}
-.card:hover .dsk{transform:translateY(-5px)}.card:hover .mob{transform:translateY(-9px) rotate(2deg)}
+.thumb{aspect-ratio:16/10;position:relative;overflow:hidden;background:var(--bg)}
+.thumb svg{display:block;width:100%;height:100%;transition:transform .6s ease}
+.card:hover .thumb svg{transform:scale(1.05)}
 .body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
 .meta{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
 .card h3{font-size:22px}
@@ -103,7 +84,7 @@ footer{padding:32px 0;color:var(--mut);font-size:14px;text-align:center}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
 @media(max-width:640px){nav{gap:14px;font-size:13px}.logo{height:22px}section{padding:72px 0}}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.thumb svg{transition:none}.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -169,19 +150,206 @@ footer{padding:32px 0;color:var(--mut);font-size:14px;text-align:center}
 var UX={r:"UI/UX Designer",t:["Figma","Photoshop","Illustrator","Premiere Pro","After Effects"],c:"UI/UX"};
 var FE={r:"Front-End Developer",t:["Dreamweaver (HTML, CSS, JavaScript)","Photoshop"],c:"Front-End"};
 var GD={r:"Graphic Designer",t:["Photoshop","Illustrator","FlipHTML5"],c:"Graphic Design"};
-// name, year, role, tagline, description, links, AI tools, domain, c1, c2, accent, layout
+var GB={r:"Graphic Designer",t:["Photoshop","Illustrator"],c:"Graphic Design"};
+// name, year, role, tagline, description, links, AI tools, domain, c1, c2, accent, layout, art key
 var P=[
-["UltraPharmRx","2025",UX,"A clearer path to online care","UltraPharmRx is a men’s telehealth platform with an online visit flow. My design work focused on making the website easy to scan so first-time visitors could understand the service, explore treatment categories, and see how to get started.",[["View project","https://ultrapharmrx.com/"]],["Nano Banana"],"ultrapharmrx.com","#1f6fe0","#0a2a63","#22d3ee",""],
-["Amber Gummies","2026",UX,"A simpler way to shop daily wellness","Amber Gummies is an e-commerce project for an ashwagandha gummy brand. I developed the brand concept and designed a responsive product page to introduce the product and help shoppers compare purchase options.",[["View project","https://ambergummies.com/"]],["ChatGPT","OpenAI Codex"],"ambergummies.com","#f5a30b","#7a3f00","#fff1c2",""],
-["VitaVein Beetroot Capsules","2026",UX,"A beetroot product page built for comparison","A product-page project centered on presenting the supplement and its subscription offer in a single shopping experience.",[["View project","https://tryvitavein.com/products/vitavein-beetroot-capsules-subs"]],["ChatGPT","Nano Banana"],"tryvitavein.com","#b3124f","#3a0a24","#ffb4cf",""],
-["Alpha Steel XL","2026",UX,"A clear buying path for a bold brand","A single-brand e-commerce project for a men’s wellness product. The landing page is a portfolio example of how I organize product storytelling around a purchase decision.",[["View project","https://alphasteelxl.com/"]],["ChatGPT","Nano Banana"],"alphasteelxl.com","#5b6573","#111318","#ef2b3a",""],
-["Top USA Supps","2026",UX,"A clearer way to browse supplements","A supplement website project focused on the browsing experience and the interface decisions that help visitors find relevant product information.",[["View project","https://topusasupps.com/"]],["ChatGPT","Nano Banana"],"topusasupps.com","#1d4ed8","#0a1646","#ef4444",""],
-["The RO Skin Clinic Brand Guidelines","Client project",GD,"Brand guidelines","Brand guidelines created for a client, The RO Skin Clinic. The work is presented as an interactive Figma prototype, a shared folder of the design files, and an online flipbook.",[["Figma prototype","https://www.figma.com/proto/4WLBMVTRrkaKIbiGdTATaq/John-Carlo-Sanchez?node-id=2823-106&t=nOfWSCFGsJmKE2hX-0&scaling=min-zoom&content-scaling=fixed&page-id=2797%3A2494&starting-point-node-id=2823%3A106"],["Design files","https://drive.google.com/drive/folders/1aU7skqmcbIaeHJRA1339CIioq8ehN_tc?usp=drive_link"],["Flipbook","https://online.fliphtml5.com/ygkad/udla/index.html#p=1"]],["ChatGPT"],"theroskinclinic · brand guidelines","#c98f86","#5e3f3b","#fff0ec","doc"],
-["Price Down Sale Page","",FE,"Rakuten campaign page","Seasonal Rakuten campaign page that highlights promotions and featured products.",[["View project","https://www.rakuten.ne.jp/gold/glv/event/pricedown-2024.html"]],[],"rakuten.ne.jp","#d4141c","#5a0509","#ffe14d",""],
-["Winter Sale Page","",FE,"Rakuten campaign page","Seasonal Rakuten campaign page that highlights promotions and featured products.",[["View project","https://www.rakuten.ne.jp/gold/glv/event/winter-salepage-rak.html"]],[],"rakuten.ne.jp","#3d86cf","#0f3560","#e6f4ff",""],
-["Autumn Camp Sale Page","",FE,"Rakuten campaign page","Seasonal Rakuten campaign page that highlights promotions and featured products.",[["View project","https://www.rakuten.ne.jp/gold/glv/event/autumncamp-rak.html"]],[],"rakuten.ne.jp","#d9741a","#612a07","#ffd27a",""],
-["Banner Creation","",FE,"Promotional banners","A collection of promotional banner designs created for e-commerce campaigns.",[["View on Behance","https://www.behance.net/gallery/190374907/PORTFOLIO"]],[],"behance.net","#7c3aed","#260d57","#f472b6","ban"]
+["UltraPharmRx","2025",UX,"A clearer path to online care","UltraPharmRx is a men’s telehealth platform with an online visit flow. My design work focused on making the website easy to scan so first-time visitors could understand the service, explore treatment categories, and see how to get started.",[["View project","https://ultrapharmrx.com/"]],["Nano Banana"],"ultrapharmrx.com","#1f6fe0","#0a2a63","#22d3ee","","ultra"],
+["Amber Gummies","2026",UX,"A simpler way to shop daily wellness","Amber Gummies is an e-commerce project for an ashwagandha gummy brand. I developed the brand concept and designed a responsive product page to introduce the product and help shoppers compare purchase options.",[["View project","https://ambergummies.com/"]],["ChatGPT","OpenAI Codex"],"ambergummies.com","#f5a30b","#7a3f00","#fff1c2","","amber"],
+["VitaVein Beetroot Capsules","2026",UX,"A beetroot product page built for comparison","A product-page project centered on presenting the supplement and its subscription offer in a single shopping experience.",[["View project","https://tryvitavein.com/products/vitavein-beetroot-capsules-subs"]],["ChatGPT","Nano Banana"],"tryvitavein.com","#b3124f","#3a0a24","#ffb4cf","","vita"],
+["Alpha Steel XL","2026",UX,"A clear buying path for a bold brand","A single-brand e-commerce project for a men’s wellness product. The landing page is a portfolio example of how I organize product storytelling around a purchase decision.",[["View project","https://alphasteelxl.com/"]],["ChatGPT","Nano Banana"],"alphasteelxl.com","#5b6573","#111318","#ef2b3a","","alpha"],
+["Top USA Supps","2026",UX,"A clearer way to browse supplements","A supplement website project focused on the browsing experience and the interface decisions that help visitors find relevant product information.",[["View project","https://topusasupps.com/"]],["ChatGPT","Nano Banana"],"topusasupps.com","#1d4ed8","#0a1646","#ef4444","","topusa"],
+["The RO Skin Clinic Brand Guidelines","Client project",GD,"Brand guidelines","Brand guidelines created for a client, The RO Skin Clinic. The work is presented as an interactive Figma prototype, a shared folder of the design files, and an online flipbook.",[["Figma prototype","https://www.figma.com/proto/4WLBMVTRrkaKIbiGdTATaq/John-Carlo-Sanchez?node-id=2823-106&t=nOfWSCFGsJmKE2hX-0&scaling=min-zoom&content-scaling=fixed&page-id=2797%3A2494&starting-point-node-id=2823%3A106"],["Design files","https://drive.google.com/drive/folders/1aU7skqmcbIaeHJRA1339CIioq8ehN_tc?usp=drive_link"],["Flipbook","https://online.fliphtml5.com/ygkad/udla/index.html#p=1"]],["ChatGPT"],"theroskinclinic · brand guidelines","#c98f86","#5e3f3b","#fff0ec","doc","roskin"],
+["Price Down Sale Page","",FE,"Rakuten campaign page","Seasonal Rakuten campaign page that highlights promotions and featured products.",[["View project","https://www.rakuten.ne.jp/gold/glv/event/pricedown-2024.html"]],[],"rakuten.ne.jp","#d4141c","#5a0509","#ffe14d","","pricedown"],
+["Winter Sale Page","",FE,"Rakuten campaign page","Seasonal Rakuten campaign page that highlights promotions and featured products.",[["View project","https://www.rakuten.ne.jp/gold/glv/event/winter-salepage-rak.html"]],[],"rakuten.ne.jp","#3d86cf","#0f3560","#e6f4ff","","winter"],
+["Autumn Camp Sale Page","",FE,"Rakuten campaign page","Seasonal Rakuten campaign page that highlights promotions and featured products.",[["View project","https://www.rakuten.ne.jp/gold/glv/event/autumncamp-rak.html"]],[],"rakuten.ne.jp","#d9741a","#612a07","#ffd27a","","autumn"],
+["Banner Creation","",GB,"Promotional banners","A collection of promotional banner designs created for e-commerce campaigns.",[["View on Behance","https://www.behance.net/gallery/190374907/PORTFOLIO"]],[],"behance.net","#7c3aed","#260d57","#f472b6","ban","banner"]
 ];
+var SG="'Space Grotesk',Inter,system-ui,sans-serif",SR="Georgia,'Times New Roman',serif";
+function svg(label,inner){return `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">${inner}</svg>`}
+function pts(a){return a.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1)}).join(" ")}
+function star(cx,cy,r,fill){var p=[];for(var i=0;i<10;i++){var a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.42:r;p.push([cx+Math.cos(a)*rr,cy+Math.sin(a)*rr])}return `<polygon points="${pts(p)}" fill="${fill}"/>`}
+function burst(cx,cy,r1,r2,n,fill){var p=[];for(var i=0;i<n*2;i++){var a=i*Math.PI/n,rr=i%2?r1:r2;p.push([cx+Math.cos(a)*rr,cy+Math.sin(a)*rr])}return `<polygon points="${pts(p)}" fill="${fill}"/>`}
+function flake(cx,cy,r,col){var s="";for(var i=0;i<3;i++){var a=i*Math.PI/3,dx=Math.cos(a)*r,dy=Math.sin(a)*r;s+=`<line x1="${(cx-dx).toFixed(1)}" y1="${(cy-dy).toFixed(1)}" x2="${(cx+dx).toFixed(1)}" y2="${(cy+dy).toFixed(1)}"/>`}return `<g stroke="${col}" stroke-width="1.5" stroke-linecap="round" fill="none">${s}</g><circle cx="${cx}" cy="${cy}" r="${(r*.18).toFixed(1)}" fill="${col}"/>`}
+function pine(x,y,h,c){return `<g fill="${c}"><polygon points="${x},${y-h} ${x-h*.28},${y-h*.5} ${x+h*.28},${y-h*.5}"/><polygon points="${x},${y-h*.72} ${x-h*.36},${y-h*.2} ${x+h*.36},${y-h*.2}"/><polygon points="${x},${y-h*.45} ${x-h*.44},${y} ${x+h*.44},${y}"/></g>`}
+function leaf(x,y,rot,col,s){return `<path transform="translate(${x} ${y}) rotate(${rot}) scale(${s||1})" d="M0-7C5-4 6 2 0 7C-6 2-5-4 0-7z" fill="${col}"/>`}
+function handles(x,y,w,h){var s="",xs=[x,x+w/2,x+w],ys=[y,y+h/2,y+h];xs.forEach(function(a,i){ys.forEach(function(b,j){if(i==1&&j==1)return;s+=`<rect x="${a-2.5}" y="${b-2.5}" width="5" height="5" fill="#fff" stroke="#38bdf8" stroke-width="1"/>`})});return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#38bdf8" stroke-width="1"/>${s}`}
+
+var ART={
+ultra:function(){return svg("UltraPharmRx brand thumbnail",`
+<defs><linearGradient id="u1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f8bff"/><stop offset="1" stop-color="#0a2a63"/></linearGradient></defs>
+<rect width="320" height="200" fill="url(#u1)"/>
+<circle cx="300" cy="10" r="110" fill="#22d3ee" opacity=".16"/><circle cx="20" cy="215" r="90" fill="#fff" opacity=".06"/>
+<g stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".14"><path d="M150 20v10M145 25h10M186 168v10M181 173h10M118 124v10M113 129h10"/></g>
+<rect x="24" y="24" width="30" height="30" rx="9" fill="#fff"/><path d="M39 31v16M31 39h16" stroke="#1f6fe0" stroke-width="5.5" stroke-linecap="round"/>
+<text x="62" y="46" font-family="${SG}" font-weight="700" font-size="19" fill="#fff">UltraPharm<tspan fill="#22d3ee">Rx</tspan></text>
+<text font-family="${SG}" font-weight="700" font-size="17" fill="#fff"><tspan x="24" y="92">Care, without</tspan><tspan x="24" y="112">the waiting room.</tspan></text>
+<rect x="24" y="128" width="118" height="26" rx="13" fill="#22d3ee"/><text x="83" y="145" text-anchor="middle" font-family="${SG}" font-weight="700" font-size="11" fill="#06224f">Start your visit</text>
+<text x="24" y="178" font-family="Inter,sans-serif" font-size="8.5" letter-spacing="1" fill="#bfe3ff">ONLINE VISIT · DISCREET · FAST</text>
+<rect x="212" y="52" width="86" height="170" rx="16" fill="#071a3d"/><rect x="217" y="57" width="76" height="160" rx="12" fill="#fff"/>
+<rect x="217" y="57" width="76" height="42" rx="12" fill="#1f6fe0"/>
+<text x="226" y="76" font-family="${SG}" font-weight="700" font-size="8.5" fill="#fff">Let’s begin</text><rect x="226" y="84" width="58" height="4" rx="2" fill="#fff" opacity=".45"/><rect x="226" y="84" width="26" height="4" rx="2" fill="#22d3ee"/>
+<g><circle cx="228" cy="114" r="5" fill="#22d3ee"/><rect x="238" y="111" width="46" height="5" rx="2.5" fill="#dbe3f0"/>
+<circle cx="228" cy="134" r="5" fill="#22d3ee"/><rect x="238" y="131" width="38" height="5" rx="2.5" fill="#dbe3f0"/>
+<circle cx="228" cy="154" r="5" fill="#cfd8e8"/><rect x="238" y="151" width="44" height="5" rx="2.5" fill="#dbe3f0"/></g>
+<rect x="226" y="176" width="58" height="16" rx="8" fill="#1f6fe0"/>
+<g transform="rotate(-32 200 70)"><rect x="176" y="60" width="48" height="20" rx="10" fill="#fff"/><path d="M200 60h14a10 10 0 0 1 0 20h-14z" fill="#22d3ee"/></g>`)},
+
+amber:function(){return svg("Amber Gummies brand thumbnail",`
+<defs><linearGradient id="a1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc23d"/><stop offset="1" stop-color="#8a4300"/></linearGradient>
+<g id="amb"><circle cx="0" cy="-14" r="11"/><circle cx="-9" cy="-23" r="5"/><circle cx="9" cy="-23" r="5"/><ellipse cx="0" cy="3" rx="12" ry="14"/><circle cx="-12" cy="-1" r="5"/><circle cx="12" cy="-1" r="5"/><ellipse cx="-8" cy="14" rx="5" ry="6"/><ellipse cx="8" cy="14" rx="5" ry="6"/><ellipse cx="-4" cy="-18" rx="3.2" ry="2" fill="#fff" opacity=".55"/></g></defs>
+<rect width="320" height="200" fill="url(#a1)"/>
+<circle cx="285" cy="25" r="85" fill="#fff1c2" opacity=".22"/><circle cx="60" cy="210" r="70" fill="#3b1d00" opacity=".18"/>
+<text x="24" y="64" font-family="${SG}" font-weight="700" font-size="40" fill="#fff" letter-spacing="-1">amber</text>
+<text x="26" y="84" font-family="${SG}" font-weight="600" font-size="11" letter-spacing="5" fill="#fff1c2">GUMMIES</text>
+<text font-family="${SR}" font-style="italic" font-size="14" fill="#fff"><tspan x="26" y="112">Daily calm,</tspan><tspan x="26" y="130">in a gummy.</tspan></text>
+<rect x="26" y="144" width="92" height="22" rx="11" fill="#3b1d00"/><text x="72" y="159" text-anchor="middle" font-family="${SG}" font-weight="600" font-size="10" fill="#ffe9a8">Ashwagandha</text>
+<use href="#amb" fill="#ff8a1f" transform="translate(162 172) scale(1.5)"/>
+<use href="#amb" fill="#ffd24a" transform="translate(196 180) rotate(18) scale(1.2)"/>
+<use href="#amb" fill="#e0561a" transform="translate(136 188) rotate(-14)"/>
+<rect x="218" y="64" width="80" height="126" rx="18" fill="#fff" opacity=".2" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+<rect x="226" y="46" width="64" height="22" rx="7" fill="#3b1d00"/><rect x="226" y="46" width="64" height="5" rx="2.5" fill="#fff" opacity=".18"/>
+<rect x="228" y="92" width="60" height="50" rx="6" fill="#fff6dc"/>
+<text x="258" y="114" text-anchor="middle" font-family="${SG}" font-weight="700" font-size="13" fill="#7a3f00">AMBER</text>
+<text x="258" y="125" text-anchor="middle" font-family="${SG}" font-weight="600" font-size="5.5" letter-spacing="1.5" fill="#a65a00">ASHWAGANDHA</text>
+<rect x="244" y="131" width="28" height="3" rx="1.5" fill="#f5a30b"/>
+<use href="#amb" fill="#ff8a1f" transform="translate(240 180) scale(.5)"/><use href="#amb" fill="#ffd24a" transform="translate(258 182) scale(.5)"/><use href="#amb" fill="#e0561a" transform="translate(276 180) scale(.5)"/>
+<use href="#amb" fill="#ffd24a" transform="translate(249 166) scale(.5)"/><use href="#amb" fill="#ff8a1f" transform="translate(268 167) scale(.5)"/>`)},
+
+vita:function(){return svg("VitaVein beetroot capsules brand thumbnail",`
+<defs><linearGradient id="v1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c2185b"/><stop offset="1" stop-color="#3a0a24"/></linearGradient>
+<radialGradient id="v2" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e91e63"/><stop offset="1" stop-color="#6d0a35"/></radialGradient></defs>
+<rect width="320" height="200" fill="url(#v1)"/>
+<circle cx="240" cy="116" r="84" fill="#ffb4cf" opacity=".12"/>
+<g fill="none" stroke="#6fcf7a" stroke-width="3" stroke-linecap="round"><path d="M240 76c-4-18-14-30-30-40"/><path d="M240 76c2-20 10-34 24-46"/><path d="M240 76c0-16 0-30 2-42"/></g>
+<g fill="#4cb862"><ellipse cx="204" cy="32" rx="13" ry="6" transform="rotate(-35 204 32)"/><ellipse cx="270" cy="26" rx="13" ry="6" transform="rotate(50 270 26)"/><ellipse cx="243" cy="26" rx="12" ry="5.5" transform="rotate(88 243 26)"/></g>
+<path d="M233 156c-1 14-4 26-10 38 10-4 18-18 22-38z" fill="#8f0f45"/>
+<ellipse cx="240" cy="116" rx="46" ry="44" fill="url(#v2)"/>
+<ellipse cx="240" cy="116" rx="30" ry="28" fill="none" stroke="#ffb4cf" stroke-opacity=".3" stroke-width="2"/><ellipse cx="240" cy="116" rx="15" ry="14" fill="none" stroke="#ffb4cf" stroke-opacity=".3" stroke-width="2"/>
+<ellipse cx="222" cy="100" rx="9" ry="16" fill="#fff" opacity=".22" transform="rotate(25 222 100)"/>
+<g transform="rotate(-35 178 150)"><rect x="152" y="140" width="52" height="22" rx="11" fill="#ffd0e2"/><path d="M178 140h15a11 11 0 0 1 0 22h-15z" fill="#e91e63"/></g>
+<text x="24" y="66" font-family="${SG}" font-weight="700" font-size="30" fill="#fff" letter-spacing="-.5">Vita<tspan fill="#ffb4cf">Vein</tspan></text>
+<path d="M24 86h26l6-13 8 26 8-20 5 7h42" fill="none" stroke="#ffb4cf" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24" y="116" font-family="${SG}" font-weight="600" font-size="10" letter-spacing="2.5" fill="#ffd0e2">BEETROOT CAPSULES</text>
+<rect x="24" y="132" width="106" height="26" rx="13" fill="#ffb4cf"/><text x="77" y="149" text-anchor="middle" font-family="${SG}" font-weight="700" font-size="11" fill="#3a0a24">Subscribe &amp; save</text>`)},
+
+alpha:function(){return svg("Alpha Steel XL brand thumbnail",`
+<defs><linearGradient id="s1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2f38"/><stop offset=".6" stop-color="#14171c"/><stop offset="1" stop-color="#0b0c10"/></linearGradient>
+<linearGradient id="s2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a414d"/><stop offset=".45" stop-color="#8a93a1"/><stop offset=".6" stop-color="#2b3039"/><stop offset="1" stop-color="#111318"/></linearGradient></defs>
+<rect width="320" height="200" fill="url(#s1)"/>
+<polygon points="262,0 296,0 236,200 202,200" fill="#ef2b3a"/><polygon points="304,0 320,0 320,70 262,200 244,200" fill="#5b6573"/>
+<g stroke="#fff" stroke-opacity=".05" stroke-width="1"><path d="M0 40h200M0 80h200M0 120h200M0 160h200"/></g>
+<polygon points="44,24 62,34 62,54 44,64 26,54 26,34" fill="none" stroke="#ef2b3a" stroke-width="3"/><path d="M35 54l9-20 9 20M38.5 48h11" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="72" y="49" font-family="${SG}" font-weight="600" font-size="9" letter-spacing="3" fill="#a3a9b5">MEN’S WELLNESS</text>
+<text x="24" y="116" font-family="${SG}" font-weight="700" font-size="42" fill="#fff" letter-spacing="1">ALPHA</text>
+<text x="24" y="144" font-family="${SG}" font-weight="700" font-size="24" fill="#ef2b3a" letter-spacing="3">STEEL XL</text>
+<text x="24" y="168" font-family="${SG}" font-weight="600" font-size="8.5" letter-spacing="3" fill="#a3a9b5">BUILT TO PERFORM</text>
+<rect x="24" y="176" width="64" height="4" fill="#ef2b3a"/>
+<ellipse cx="258" cy="192" rx="36" ry="5" fill="#000" opacity=".5"/>
+<rect x="243" y="38" width="30" height="22" rx="3" fill="#8a93a1"/><rect x="243" y="38" width="30" height="5" rx="2" fill="#c3c9d3"/>
+<rect x="248" y="58" width="20" height="8" fill="#2b3039"/>
+<rect x="228" y="64" width="60" height="126" rx="10" fill="url(#s2)"/>
+<rect x="228" y="100" width="60" height="62" fill="#ef2b3a"/><rect x="228" y="100" width="60" height="4" fill="#fff" opacity=".35"/>
+<text x="258" y="125" text-anchor="middle" font-family="${SG}" font-weight="700" font-size="12" letter-spacing="1" fill="#fff">ALPHA</text>
+<text x="258" y="149" text-anchor="middle" font-family="${SG}" font-weight="700" font-size="22" fill="#fff">XL</text>`)},
+
+topusa:function(){return svg("Top USA Supps brand thumbnail",`
+<defs><linearGradient id="t1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2159e6"/><stop offset="1" stop-color="#0a1646"/></linearGradient></defs>
+<rect width="320" height="200" fill="url(#t1)"/>
+${star(200,26,5,"#fff").replace('/>',' opacity=".5"/>')}${star(300,34,4,"#fff").replace('/>',' opacity=".4"/>')}${star(262,16,3,"#fff").replace('/>',' opacity=".5"/>')}${star(160,50,3,"#fff").replace('/>',' opacity=".35"/>')}
+<g>${[0,1,2,3,4].map(function(i){return `<rect x="0" y="${160+i*8}" width="320" height="8" fill="${i%2?"#fff":"#ef4444"}" opacity=".92"/>`}).join("")}</g>
+${star(34,38,9,"#fff")}${star(54,38,9,"#fff")}${star(74,38,9,"#fff")}
+<text x="24" y="78" font-family="${SG}" font-weight="700" font-size="28" fill="#fff" letter-spacing="1">TOP USA</text>
+<rect x="24" y="88" width="112" height="34" fill="#ef4444"/><text x="34" y="113" font-family="${SG}" font-weight="700" font-size="23" fill="#fff" letter-spacing="2">SUPPS</text>
+<text x="24" y="146" font-family="${SR}" font-style="italic" font-size="13" fill="#cfe0ff">Find your formula.</text>
+<rect x="268" y="86" width="44" height="72" rx="6" fill="#dbe7ff"/><rect x="265" y="75" width="50" height="14" rx="4" fill="#ef4444"/><rect x="268" y="112" width="44" height="18" fill="#1d4ed8"/>
+<text x="290" y="125" text-anchor="middle" font-family="${SG}" font-weight="700" font-size="9" fill="#fff">USA</text>
+<ellipse cx="232" cy="158" rx="42" ry="5" fill="#000" opacity=".35"/>
+<rect x="200" y="54" width="64" height="102" rx="8" fill="#fff"/><rect x="196" y="40" width="72" height="18" rx="5" fill="#0a1646"/><rect x="196" y="40" width="72" height="4" rx="2" fill="#fff" opacity=".25"/>
+<text x="232" y="78" text-anchor="middle" font-family="${SG}" font-weight="700" font-size="11" fill="#0a1646">TOP USA</text>
+<rect x="200" y="86" width="64" height="26" fill="#ef4444"/><text x="232" y="105" text-anchor="middle" font-family="${SG}" font-weight="700" font-size="14" fill="#fff" letter-spacing="1">SUPPS</text>
+${star(232,134,9,"#1d4ed8")}`)},
+
+roskin:function(){return svg("The RO Skin Clinic brand guidelines thumbnail",`
+<defs><linearGradient id="r1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dcaea4"/><stop offset="1" stop-color="#5e3f3b"/></linearGradient></defs>
+<rect width="320" height="200" fill="url(#r1)"/>
+<circle cx="300" cy="190" r="80" fill="#fff0ec" opacity=".12"/><circle cx="10" cy="10" r="70" fill="#fff0ec" opacity=".12"/>
+<g transform="rotate(-5 100 105)"><rect x="42" y="28" width="118" height="152" rx="3" fill="#000" opacity=".18" transform="translate(4 6)"/><rect x="42" y="28" width="118" height="152" rx="3" fill="#fff0ec"/>
+<path d="M101 36c-4 6-6 9-6 12a6 6 0 0 0 12 0c0-3-2-6-6-12z" fill="#c98f86"/>
+<circle cx="101" cy="76" r="20" fill="none" stroke="#5e3f3b" stroke-width="1.5"/><text x="101" y="82" text-anchor="middle" font-family="${SR}" font-size="17" fill="#5e3f3b" letter-spacing="1">RO</text>
+<text x="101" y="116" text-anchor="middle" font-family="${SR}" font-size="11.5" fill="#5e3f3b">The RO Skin Clinic</text>
+<line x1="82" y1="126" x2="120" y2="126" stroke="#c98f86" stroke-width="1"/>
+<text x="101" y="140" text-anchor="middle" font-family="${SG}" font-weight="600" font-size="6.5" letter-spacing="2.2" fill="#8a615b">BRAND GUIDELINES</text></g>
+<g transform="rotate(4 232 112)"><rect x="174" y="42" width="118" height="146" rx="3" fill="#000" opacity=".18" transform="translate(4 6)"/><rect x="174" y="42" width="118" height="146" rx="3" fill="#fff"/>
+<text x="186" y="60" font-family="${SG}" font-weight="600" font-size="6" letter-spacing="2" fill="#8a615b">COLOUR PALETTE</text>
+<circle cx="194" cy="82" r="11" fill="#c98f86"/><circle cx="218" cy="82" r="11" fill="#5e3f3b"/><circle cx="242" cy="82" r="11" fill="#fff0ec" stroke="#e8d5d0"/><circle cx="266" cy="82" r="11" fill="#e8c4bb"/>
+<text x="186" y="140" font-family="${SR}" font-size="42" fill="#5e3f3b">Aa</text>
+<text x="186" y="154" font-family="${SG}" font-weight="600" font-size="6" letter-spacing="2" fill="#8a615b">TYPOGRAPHY</text>
+<rect x="186" y="162" width="94" height="3" rx="1.5" fill="#eadad6"/><rect x="186" y="170" width="70" height="3" rx="1.5" fill="#eadad6"/></g>`)},
+
+pricedown:function(){var rays="";for(var i=0;i<12;i++){var a1=i*Math.PI/6,a2=a1+Math.PI/12;rays+=`<polygon points="240,100 ${(240+Math.cos(a1)*320).toFixed(1)},${(100+Math.sin(a1)*320).toFixed(1)} ${(240+Math.cos(a2)*320).toFixed(1)},${(100+Math.sin(a2)*320).toFixed(1)}" fill="#fff" opacity=".07"/>`}
+return svg("Price Down Sale campaign thumbnail",`
+<defs><linearGradient id="p1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ea2530"/><stop offset="1" stop-color="#6b050b"/></linearGradient></defs>
+<rect width="320" height="200" fill="url(#p1)"/>${rays}
+${burst(240,100,54,68,14,"#ffe14d")}<circle cx="240" cy="100" r="46" fill="#ffec7a"/>
+<path d="M240 70v36M222 92l18 20 18-20" fill="none" stroke="#d4141c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24" y="80" font-family="${SG}" font-weight="700" font-size="40" fill="#fff" letter-spacing="1">PRICE</text>
+<text x="24" y="118" font-family="${SG}" font-weight="700" font-size="40" fill="#ffe14d" letter-spacing="1">DOWN</text>
+<text x="26" y="140" font-family="${SG}" font-weight="600" font-size="9" letter-spacing="3" fill="#ffd0d2">RAKUTEN CAMPAIGN</text>
+<polygon points="24,152 168,152 160,163 168,174 24,174" fill="#ffe14d"/><text x="34" y="167" font-family="${SG}" font-weight="700" font-size="9.5" letter-spacing="1.2" fill="#a30d14">LIMITED TIME SALE</text>
+<g transform="rotate(-14 285 165)"><rect x="262" y="152" width="46" height="26" rx="4" fill="#fff"/><circle cx="270" cy="165" r="3" fill="#d4141c"/><text x="291" y="171" text-anchor="middle" font-family="${SG}" font-weight="700" font-size="15" fill="#d4141c">¥</text></g>`)},
+
+winter:function(){var dots="";for(var i=0;i<34;i++){dots+=`<circle cx="${(i*53)%320}" cy="${(i*37)%140+4}" r="${(1+(i%3)*.6).toFixed(1)}" fill="#fff" opacity="${(.55+(i%4)*.1).toFixed(2)}"/>`}
+return svg("Winter Sale campaign thumbnail",`
+<defs><linearGradient id="w1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d6ff"/><stop offset=".6" stop-color="#3d86cf"/><stop offset="1" stop-color="#0f3560"/></linearGradient></defs>
+<rect width="320" height="200" fill="url(#w1)"/>
+<circle cx="258" cy="46" r="24" fill="#f2f9ff"/><circle cx="258" cy="46" r="40" fill="#fff" opacity=".18"/>
+${dots}${flake(150,34,13,"#fff")}${flake(300,100,9,"#fff")}${flake(196,88,8,"#e6f4ff")}
+<polygon points="0,172 70,104 120,150 175,92 245,160 290,124 320,150 320,200 0,200" fill="#2c6aa8"/>
+<polygon points="175,92 160,112 172,108 178,118 188,106 196,112" fill="#e6f4ff"/><polygon points="70,104 56,120 66,116 72,126 82,114 90,122" fill="#e6f4ff"/>
+<polygon points="0,186 80,146 150,178 225,140 320,182 320,200 0,200" fill="#e6f4ff"/>
+${pine(270,182,46,"#0b2b4f")}${pine(294,186,58,"#0b2b4f")}
+<text x="24" y="86" font-family="${SG}" font-weight="700" font-size="40" fill="#fff" letter-spacing="2">WINTER</text>
+<rect x="24" y="98" width="92" height="40" rx="9" fill="#fff"/><text x="70" y="128" text-anchor="middle" font-family="${SG}" font-weight="700" font-size="29" fill="#3d86cf" letter-spacing="2">SALE</text>
+<text font-family="${SG}" font-weight="600" font-size="8.5" letter-spacing="2.5" fill="#fff"><tspan x="128" y="116">RAKUTEN</tspan><tspan x="128" y="128">CAMPAIGN</tspan></text>`)},
+
+autumn:function(){var L=[[26,22,20,"#d4141c"],[190,30,-30,"#ffd27a"],[300,60,50,"#d4141c"],[240,20,10,"#8a3a0c"],[205,66,70,"#ffe9a8"],[210,110,-20,"#b3200f"],[60,120,40,"#ffb21e"]],lv="";L.forEach(function(l){lv+=leaf(l[0],l[1],l[2],l[3],1.3)});
+return svg("Autumn Camp Sale campaign thumbnail",`
+<defs><linearGradient id="c1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset=".55" stop-color="#e8791a"/><stop offset="1" stop-color="#3a1704"/></linearGradient>
+<radialGradient id="c2"><stop offset="0" stop-color="#ffb21e" stop-opacity=".7"/><stop offset="1" stop-color="#ffb21e" stop-opacity="0"/></radialGradient></defs>
+<rect width="320" height="200" fill="url(#c1)"/>
+<circle cx="236" cy="116" r="36" fill="#fff3c4" opacity=".92"/>
+<polygon points="0,152 60,100 112,142 172,96 240,148 320,112 320,200 0,200" fill="#7a3410"/>
+<polygon points="0,172 320,164 320,200 0,200" fill="#2a1004"/>
+${pine(196,178,54,"#1f0d03")}${pine(222,180,40,"#1f0d03")}${pine(300,178,60,"#1f0d03")}${pine(276,180,44,"#1f0d03")}
+<polygon points="78,176 138,176 108,130" fill="#ffd27a"/><polygon points="108,130 98,176 118,176" fill="#8a3a0c"/><line x1="108" y1="130" x2="108" y2="122" stroke="#ffd27a" stroke-width="2"/>
+<circle cx="158" cy="166" r="22" fill="url(#c2)"/><path d="M158 178c-9-6-9-17 0-26 2 7 9 9 9 15 0 6-4 9-9 11z" fill="#ffb21e"/><path d="M158 178c-4-3-4-8 0-12 2 3 4 5 4 8 0 2-1 3-4 4z" fill="#fff3c4"/>
+${lv}
+<text x="24" y="58" font-family="${SG}" font-weight="700" font-size="32" fill="#fff" letter-spacing="1.5">AUTUMN</text>
+<text x="24" y="86" font-family="${SG}" font-weight="700" font-size="24" fill="#3a1704" letter-spacing="1.5">CAMP SALE</text>
+<text x="26" y="104" font-family="${SG}" font-weight="600" font-size="8.5" letter-spacing="2.5" fill="#5a2606">RAKUTEN CAMPAIGN</text>`)},
+
+banner:function(){return svg("Banner Creation portfolio thumbnail",`
+<defs><linearGradient id="b1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b4cf5"/><stop offset="1" stop-color="#1c0a45"/></linearGradient>
+<linearGradient id="b2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f472b6"/><stop offset="1" stop-color="#fb923c"/></linearGradient>
+<linearGradient id="b3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#0e7490"/></linearGradient>
+<linearGradient id="b4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde047"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs>
+<rect width="320" height="200" fill="url(#b1)"/>
+<g stroke="#f472b6" stroke-width=".8" stroke-dasharray="3 3" opacity=".6"><line x1="16" y1="0" x2="16" y2="200"/><line x1="0" y1="22" x2="320" y2="22"/><line x1="0" y1="188" x2="320" y2="188"/></g>
+<g font-family="Inter,sans-serif" font-size="6" fill="#f9a8d4"><text x="28" y="31">728 × 90</text><text x="28" y="94">300 × 250</text><text x="132" y="94">300 × 250</text><text x="238" y="31">160 × 600</text></g>
+<rect x="28" y="36" width="196" height="50" rx="3" fill="url(#b2)"/>
+<text x="42" y="68" font-family="${SG}" font-weight="700" font-size="21" fill="#fff" letter-spacing=".5">MEGA SALE</text>
+<circle cx="201" cy="61" r="17" fill="#fde047"/><text x="201" y="66" text-anchor="middle" font-family="${SG}" font-weight="700" font-size="13" fill="#4a1d96">50%</text>
+${handles(28,36,196,50)}
+<rect x="28" y="98" width="92" height="80" rx="3" fill="url(#b3)"/><circle cx="104" cy="114" r="22" fill="#fff" opacity=".14"/>
+<text x="40" y="136" font-family="${SG}" font-weight="700" font-size="26" fill="#fff">NEW</text><text x="40" y="158" font-family="${SG}" font-weight="700" font-size="20" fill="#083344" letter-spacing="2">DROP</text>
+<rect x="132" y="98" width="92" height="80" rx="3" fill="url(#b4)"/>
+<text x="144" y="132" font-family="${SG}" font-weight="700" font-size="24" fill="#3b1d00">FREE</text><text x="144" y="150" font-family="${SG}" font-weight="700" font-size="14" fill="#3b1d00" letter-spacing="1">SHIPPING</text><rect x="144" y="158" width="36" height="4" fill="#3b1d00"/>
+<rect x="238" y="36" width="56" height="142" rx="3" fill="#fff"/><rect x="238" y="36" width="56" height="60" rx="3" fill="#7c3aed"/>
+<text x="266" y="58" text-anchor="middle" font-family="${SG}" font-weight="700" font-size="11" fill="#fff">NEW</text><text x="266" y="72" text-anchor="middle" font-family="${SG}" font-weight="700" font-size="11" fill="#f472b6">SEASON</text>
+<circle cx="266" cy="118" r="16" fill="#f472b6"/><circle cx="266" cy="118" r="8" fill="#fde047"/>
+<rect x="246" y="148" width="40" height="18" rx="9" fill="#7c3aed"/><text x="266" y="160" text-anchor="middle" font-family="${SG}" font-weight="700" font-size="8" fill="#fff">SHOP</text>`)}
+};
+
 var g=document.getElementById("g"),f=document.getElementById("f"),io;
 function render(c){
  g.innerHTML="";
@@ -189,7 +357,7 @@ function render(c){
   if(c!=="All"&&p[2].c!==c)return;
   var a=document.createElement("article");a.className="card rv";a.style.setProperty("--d",(i%3)*.1+"s");
   var tags=p[2].t.map(function(t){return"<i>"+t+"</i>"}).join("")+p[6].map(function(t){return'<i class="ai">'+t+' · AI</i>'}).join("");
-  var th='<div class="thumb '+p[11]+'" style="--c1:'+p[8]+';--c2:'+p[9]+';--a:'+p[10]+'"><div class="dsk"><div class="bar"><i></i><i></i><i></i><span>'+p[7]+'</span></div><div class="scr"><div><strong>'+p[0].replace(" Brand Guidelines","")+'</strong><b style="width:85%"></b><b style="width:60%"></b><u></u></div><s></s></div><div class="rw"><i></i><i></i><i></i></div></div><div class="mob"><div class="ms"><div class="mt"><s></s></div><div class="mb"><i></i><i style="width:70%"></i><u></u></div></div></div></div>';
+  var th='<div class="thumb">'+(ART[p[12]]?ART[p[12]]():"")+'</div>';
   a.innerHTML=th+'<div class="body"><div class="meta"><span>'+p[3]+'</span><span>'+p[1]+'</span></div><h3>'+p[0]+'</h3><p>'+p[4]+'</p><div class="role"><b>Role:</b> '+p[2].r+'</div><div class="tags">'+tags+'</div><div class="lk">'+p[5].map(function(l){return'<a class="view" href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+' →</a>'}).join("")+'</div></div>';
   g.appendChild(a);watch(a);
  });
